@@ -1,16 +1,32 @@
-# React + Vite
+# KantinKu
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikasi pemesanan makanan kantin sederhana yang dibuat dengan React + Vite.
 
-Currently, two official plugins are available:
+## Cara menjalankan
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+    npm install
+    npm run dev
 
-## React Compiler
+Buka http://localhost:5173
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Pohon komponen
 
-## Expanding the ESLint configuration
+    App                      state: keranjang
+    ├── MenuList             props: daftarMenu, onTambah
+    │   └── MenuCard (xn)    props: nama, harga, onTambah | state: suka
+    └── CartSummary          props: jumlahItem, total, onKosongkan
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+| Komponen | Props | State |
+|---|---|---|
+| App | - | `keranjang` |
+| MenuList | `daftarMenu`, `onTambah` | - |
+| MenuCard | `nama`, `harga`, `onTambah` | `suka` |
+| CartSummary | `jumlahItem`, `total`, `onKosongkan` | - |
+
+## Kesulitan yang ditemui
+
+**Masalah:** Halaman browser putih kosong setelah semua komponen dibuat. Di Console muncul error: "The requested module MenuCard.jsx does not provide an export named 'default'".
+
+**Penyebab:** (ISI SESUAI YANG KAMU ALAMI, misalnya file MenuCard.jsx belum tersimpan atau baris `export default MenuCard;` belum terbaca.)
+
+**Solusi:** (ISI SESUAI YANG KAMU LAKUKAN, misalnya memastikan baris `export default MenuCard;` ada di akhir file, menyimpan dengan Ctrl + S, lalu refresh browser.)
